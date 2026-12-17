@@ -1,0 +1,204 @@
+/*
+  The CSS in this style tag is based off of Bear Blog's default CSS.
+  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
+  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+ */
+
+:root {
+  /* === Morning forest (Light Mode) === */
+  --bg-forest: #f5f7f2;      /* mist*/
+  --bg-surface: #eaf0e4;     /* card/header */
+  --text-main: #1f2d24;      /* 木漏れ日*/
+  --text-muted: #506356;     
+  --accent-leaf: #2d6a4f;    /* forest green */
+  --accent-acorn: #8d6e63;   /* donguri~ */
+  --accent-glow: #d8e6d5;    /* sunlight */
+  --border-forest: #d2dcd0;
+  --code-bg: #e7ede2;
+
+  /* compatibility mapping for astro */
+  --accent: var(--accent-leaf);
+  --accent-dark: #1b4332;
+  --black: 31, 45, 36;
+  --gray: 80, 99, 86;
+  --gray-light: 210, 220, 208;
+  --gray-dark: 31, 45, 36;
+  --gray-gradient: rgba(234, 240, 228, 0.7), var(--bg-forest);
+  --box-shadow: 0 2px 10px rgba(31, 45, 36, 0.08);
+}
+
+html.dark {
+  /* (Dark Mode) */
+  --bg-forest: #0e1713;      
+  --bg-surface: #16241e;   
+  --text-main: #e6efe9;      
+  --text-muted: #9ab0a3;     
+  --accent-leaf: #74c69d;    
+  --accent-acorn: #c8a287;   
+  --accent-glow: #f6d365;    /* firefly */
+  --border-forest: #273d32;
+  --code-bg: #121e18;
+
+  /* dark mode var */
+  --accent: var(--accent-leaf);
+  --accent-dark: #95d5b2;
+  --black: 230, 239, 233;
+  --gray: 154, 176, 163;
+  --gray-light: 39, 61, 50;
+  --gray-dark: 230, 239, 233;
+  --gray-gradient: rgba(22, 36, 30, 0.8), var(--bg-forest);
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  /*font-family: 'IBM Plex Sans JP', 'Noto Sans JP', system-ui, sans-serif; */
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-forest);
+  color: var(--text-main);
+  font-size: 18px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* fireflies */
+html.dark body::before,
+html.dark body::after {
+  content: '';
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  box-shadow: 0 0 12px 4px rgba(246, 211, 101, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  animation: firefly 9s ease-in-out infinite;
+}
+
+html.dark body::before {
+  top: 22%;
+  left: 12%;
+}
+
+html.dark body::after {
+  top: 38%;
+  right: 14%;
+  animation-delay: 4s;
+}
+
+@keyframes firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+  25% { opacity: 0.75; transform: translate(12px, -18px) scale(1); }
+  60% { opacity: 0.3; transform: translate(-10px, -32px) scale(0.85); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 760px;
+  max-width: calc(100% - 2em);
+  margin: auto;
+  padding: 3em 1em;
+}
+
+h1, h2, h3, h4 {
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+a {
+  color: var(--accent-leaf);
+}
+
+blockquote {
+  border-left: 4px solid var(--accent-acorn);
+  background: var(--bg-surface);
+  padding: 0.6em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+}
+
+pre {
+  background: var(--code-bg) !important;
+  border: 1px solid var(--border-forest);
+  padding: 1.2em;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-forest);
+}
+strong,
+b {
+	font-weight: 700;
+}
+a:hover {
+	color: var(--accent);
+}
+p {
+	margin-bottom: 1em;
+}
+.prose p {
+	margin-bottom: 2em;
+}
+textarea {
+	width: 100%;
+	font-size: 16px;
+}
+input {
+	font-size: 16px;
+}
+table {
+	width: 100%;
+}
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+code {
+	padding: 2px 5px;
+	background-color: rgb(var(--gray-light));
+	border-radius: 2px;
+}
+pre > code {
+	all: unset;
+}
+@media (max-width: 720px) {
+	body {
+		font-size: 18px;
+	}
+	main {
+		padding: 1em;
+	}
+}
+
+.sr-only {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	position: absolute !important;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
+	clip: rect(1px 1px 1px 1px);
+	/* maybe deprecated but we need to support legacy browsers */
+	clip: rect(1px, 1px, 1px, 1px);
+	/* modern browsers, clip-path works inwards from each corner */
+	clip-path: inset(50%);
+	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
+	white-space: nowrap;
+}
