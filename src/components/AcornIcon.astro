@@ -1,0 +1,38 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 22, class: className = '' } = Astro.props;
+---
+
+<svg
+  class={`acorn-icon ${className}`}
+  viewBox="0 0 16 16"
+  width={size}
+  height={size}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>  <!--hat -->
+  <rect x="7" y="1" width="2" height="2" fill="#5D4037" />
+  <!--head -->
+  <rect x="4" y="3" width="8" height="2" fill="#5D4037" />
+  <rect x="3" y="5" width="10" height="2" fill="#6D4C41" />
+  <rect x="5" y="4" width="2" height="1" fill="#8D6E63" />
+  <rect x="9" y="4" width="2" height="1" fill="#8D6E63" />
+  <rect x="4" y="6" width="8" height="1" fill="#4E342E" />
+  <!-- body -->
+  <rect x="4" y="7" width="8" height="5" fill="var(--accent-acorn)" />
+  <rect x="5" y="12" width="6" height="2" fill="var(--accent-acorn)" />
+  <rect x="6" y="14" width="4" height="1" fill="var(--accent-acorn)" />
+  <!-- highlight-->
+  <rect x="5" y="8" width="1" height="3" fill="#E6CCB2" opacity="0.7" />
+  <rect x="6" y="8" width="1" height="1" fill="#E6CCB2" opacity="0.7" />
+</svg>
+
+<style>
+  .acorn-icon {
+    flex-shrink: 0;
+    transition: transform 0.2s steps(3);
+  }
+</style>
